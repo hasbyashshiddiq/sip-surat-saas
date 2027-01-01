@@ -11,17 +11,18 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Laravel-13.45.0-FF2D20?style=flat-square&logo=laravel&logoColor=white&labelColor=0F172A" alt="Laravel 13.45.0" />
-  <img src="https://img.shields.io/badge/PHP-8.4.29-777BB4?style=flat-square&logo=php&logoColor=white&labelColor=0F172A" alt="PHP 8.4.29" />
-  <img src="https://img.shields.io/badge/UI-Blade_%7C_Tailwind_%7C_Vite-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white&labelColor=0F172A" alt="Frontend Stack" />
-  <img src="https://img.shields.io/badge/Database-SQLite_%7C_MySQL-3B82F6?style=flat-square&logo=sqlite&logoColor=white&labelColor=0F172A" alt="Database" />
-  <img src="https://img.shields.io/badge/Status-Live_Production-10B981?style=flat-square&labelColor=0F172A" alt="Live Production" />
+  <code>Laravel 13.45.0</code> &nbsp;&middot;&nbsp;
+  <code>PHP 8.4.29</code> &nbsp;&middot;&nbsp;
+  <code>Blade &amp; Tailwind CSS</code> &nbsp;&middot;&nbsp;
+  <code>Vite</code> &nbsp;&middot;&nbsp;
+  <code>SQLite / MySQL</code> &nbsp;&middot;&nbsp;
+  <code>Live Production</code>
 </p>
 
 <p>
-  <a href="http://sipsuratsaas.ct.ws"><kbd>&nbsp;Live Demo&nbsp;</kbd></a>&nbsp;&nbsp;
-  <a href="http://sipsuratsaas.ct.ws/login"><kbd>&nbsp;Portal Login&nbsp;</kbd></a>&nbsp;&nbsp;
-  <a href="#06--panduan-evaluasi-uas"><kbd>&nbsp;Panduan Evaluasi UAS&nbsp;</kbd></a>
+  <a href="http://sipsuratsaas.ct.ws"><kbd>&nbsp;&nbsp;Live Demo&nbsp;&nbsp;</kbd></a>&nbsp;&nbsp;
+  <a href="http://sipsuratsaas.ct.ws/login"><kbd>&nbsp;&nbsp;Portal Login&nbsp;&nbsp;</kbd></a>&nbsp;&nbsp;
+  <a href="#06--panduan-evaluasi-uas"><kbd>&nbsp;&nbsp;Panduan Evaluasi UAS&nbsp;&nbsp;</kbd></a>
 </p>
 
 <sub>
