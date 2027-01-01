@@ -1,58 +1,110 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIP Surat — Portal Multi-Sekolah SMA / SMK
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web SaaS persuratan digital dan validasi Tanda Tangan Elektronik (TTE) berbasis multi-sekolah untuk jenjang SMA/SMK. Aplikasi ini mendukung pengelolaan surat masuk, surat keluar, kop surat resmi, penomoran otomatis, pengesahan TTE berbasis PIN, serta verifikasi keaslian dokumen melalui kode QR.
 
-## About Laravel
+- **Live Demo:** http://sipsuratsaas.ct.ws
+- **Repositori:** https://github.com/hasbyashshiddiq/sip-surat-saas
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Arsitektur Multi-Sekolah (Multi-Tenant):** Pendaftaran akun SMA/SMK baru secara mandiri dengan ruang kerja terpisah per sekolah.
+- **Agenda & Penomoran Otomatis:** Pencatatan surat masuk dan surat keluar lengkap dengan penomoran otomatis dan kop surat resmi.
+- **Pengesahan TTE Kepala Sekolah:** Validasi dan tanda tangan elektronik surat menggunakan PIN Kepala Sekolah.
+- **Verifikasi Kode QR:** Pemeriksaan keaslian dokumen yang telah disahkan melalui pemindaian kode QR.
+- **Manajemen Peran Pengguna:** Pemisahan hak akses untuk Super Admin, Admin Sekolah, Kepala Sekolah, dan Tata Usaha (TU).
+- **Antarmuka Modern & Responsif:** Halaman beranda dan login landscape yang dilengkapi widget interaktif 2-tab.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tech Stack
 
-## Learning Laravel
+- **Backend:** Laravel 13 (`13.45.0`), PHP `8.4`
+- **Frontend:** Blade Template, Tailwind CSS, Vite
+- **Database:** SQLite (default lokal & deployment ringan) / kompatibel dengan MySQL
+- **Deployment:** InfinityFree (`sipsuratsaas.ct.ws`)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Struktur Peran Pengguna
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Peran | Fungsi Utama |
+| --- | --- |
+| Super Admin | Memantau dan mengelola seluruh sekolah/tenant terdaftar |
+| Admin Sekolah | Mengelola pengaturan sekolah, kop surat, dan pengguna |
+| Kepala Sekolah | Memeriksa dan mengesahkan surat dengan TTE berbasis PIN |
+| Tata Usaha (TU) | Mengelola agenda surat masuk, surat keluar, dan draf surat |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Instalasi & Menjalankan di Lokal
 
-## Agentic Development
+### Prasyarat
+- PHP >= 8.4 (ekstensi `pdo_sqlite` / `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`)
+- Composer
+- Node.js & NPM
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Langkah Instalasi
 
-```bash
-composer require laravel/boost --dev
+1. **Clone repositori**
+   ```bash
+   git clone [https://github.com/hasbyashshiddiq/sip-surat-saas.git](https://github.com/hasbyashshiddiq/sip-surat-saas.git)
+   cd sip-surat-saas
+   ```
 
-php artisan boost:install
-```
+2. **Install dependensi backend dan frontend**
+   ```bash
+   composer install
+   npm install
+   ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+3. **Salin file environment & buat application key**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-## Contributing
+4. **Siapkan database (SQLite)**
+   Pastikan `DB_CONNECTION=sqlite` di file `.env`, lalu buat file database kosong jika belum ada:
+   ```bash
+   touch database/database.sqlite
+   ```
+   *(Pengguna Windows PowerShell dapat menjalankan: `New-Item database\database.sqlite -ItemType File`)*
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+5. **Jalankan migrasi dan seeder**
+   ```bash
+   php artisan migrate --seed
+   ```
 
-## Code of Conduct
+6. **Tautkan storage publik**
+   ```bash
+   php artisan storage:link
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+7. **Build aset frontend & jalankan server lokal**
+   ```bash
+   npm run build
+   php artisan serve
+   ```
+   Buka di browser: `http://127.0.0.1:8000`.
 
-## Security Vulnerabilities
+## Catatan Deployment (Shared Hosting / InfinityFree)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Kode inti Laravel ditempatkan di `htdocs/laravel_app/`, sedangkan isi folder `public/` berada di `htdocs/` dengan penyesuaian path pada `index.php` dan rewrite pada `.htaccess`.
+- File unggahan publik dilayani melalui route fallback `/storage/{path}` karena batasan symlink pada shared hosting.
+- Pada produksi, pastikan `APP_ENV=production`, `APP_DEBUG=false`, dan tidak ada file skrip diagnostik sementara di folder publik.
 
-## License
+## Akun Uji Coba
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Untuk alasan keamanan, kredensial produksi tidak ditulis secara terbuka di repositori ini.
+- **Pendaftaran baru:** Gunakan tombol **Daftarkan SMA / SMK Baru** di halaman `/login`.
+- **Lokal:** Periksa akun bawaan pada `database/seeders/DatabaseSeeder.php` setelah menjalankan `php artisan migrate --seed`.
+- **Penilaian dosen:** Kredensial akun pengujian dapat dikirimkan terpisah bersama pengumpulan tugas jika diperlukan.
+
+## Tim Pengembang (Kelompok 2)
+
+- **Kelas:** Informatika 5B
+- **Program Studi:** Teknik Informatika — Universitas Sebelas April (UNSAP)
+- **Mata Kuliah:** Pemrograman Berbasis Web
+- **Dosen Pengampu:** Irfan Fadil, M.Kom
+
+| No | Nama | NIM |
+| --- | --- | --- |
+| 1 | Hasby Ash-Shiddiq | 240160121042 |
+| 2 | Oki Hoeruman | 240160121045 |
+| 3 | Muhamad Abdul Rokib | 240160121071 |
+| 4 | M. Inzaghi Dliyaul Awliya Romedona | 240160121127 |
+| 5 | Rama Widia Jaya Saputra | 240160121100 |
